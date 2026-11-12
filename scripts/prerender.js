@@ -7,9 +7,9 @@ import { renderOgImage } from "./og-image.js";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIST = join(ROOT, "dist");
 const SITE_URL = "https://serhiifotex.dev";
-const SITE_TITLE = "Serhii Nesterov — Software Engineer";
+const SITE_TITLE = "Serhii Nesterov — Fullstack & Web3 Engineer";
 const SITE_DESCRIPTION =
-  "Personal portfolio of Serhii Nesterov — software engineer, smart contract, and backend developer.";
+  "Serhii Nesterov, fullstack and web3 engineer from Kyiv. Projects, posts and ways to reach me.";
 
 function escapeHtml(value) {
   return value

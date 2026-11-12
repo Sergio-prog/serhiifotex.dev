@@ -103,7 +103,7 @@ export default function MatrixRain({ storm = false }: { storm?: boolean }) {
         "pointer-events-none transition-opacity duration-1000",
         storm
           ? "fixed inset-0 z-40 h-screen w-full opacity-60"
-          : "absolute inset-x-0 top-0 h-[58vh] w-full opacity-25 [mask-image:linear-gradient(to_bottom,black,black_22%,transparent_94%)]"
+          : "absolute inset-x-0 top-0 h-[620px] w-full opacity-20 [mask-image:linear-gradient(to_bottom,black,black_18%,transparent_92%)]"
       )}
     />
   );
