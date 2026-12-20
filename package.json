@@ -9,14 +9,16 @@
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.js",
     "preview": "vite preview",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "cv": "sh scripts/cv.sh"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
+    "@ui-sdk/core": "0.1.0-beta.18",
+    "@ui-sdk/react": "0.1.0-beta.18",
     "@vercel/analytics": "^1.6.1",
     "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "react-toastify": "^11.0.5"
+    "react-dom": "19.2.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
@@ -26,7 +28,7 @@
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/postcss": "^4.1.18",
     "@types/node": "^20.19.27",
-    "@types/react": "^19.2.7",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.2",
     "eslint": "^9.39.2",

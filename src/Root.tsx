@@ -1,13 +1,13 @@
 import { StrictMode } from "react";
 import { Analytics } from "@vercel/analytics/react";
-import { ToastContainer } from "react-toastify";
 import App from "./App";
+import Toaster from "./components/Toaster";
 
 export default function Root({ path }: { path: string }) {
   return (
     <StrictMode>
       <App path={path} />
-      <ToastContainer />
+      <Toaster />
       <Analytics />
     </StrictMode>
   );

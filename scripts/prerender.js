@@ -9,7 +9,7 @@ const DIST = join(ROOT, "dist");
 const SITE_URL = "https://serhiifotex.dev";
 const SITE_TITLE = "Serhii Nesterov — Fullstack & Web3 Engineer";
 const SITE_DESCRIPTION =
-  "Serhii Nesterov, fullstack and web3 engineer from Kyiv. Projects, posts and ways to reach me.";
+  "Serhii Nesterov, fullstack and web3 engineer in Warsaw. Projects, posts and ways to reach me.";
 
 function escapeHtml(value) {
   return value
