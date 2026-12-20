@@ -1,6 +1,5 @@
 import { hydrateRoot } from "react-dom/client";
-import "@fontsource-variable/onest";
-import "@fontsource-variable/unbounded";
+import "./styles/fonts.css";
 import "./styles/globals.css";
 import Root from "./Root";
 import { legacyHashSlug, postPath } from "./routes";

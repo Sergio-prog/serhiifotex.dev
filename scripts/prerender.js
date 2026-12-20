@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { allPosts, render } from "../dist-ssr/entry-server.js";
@@ -93,7 +93,20 @@ const pages = [
   },
 ];
 
-const template = readFileSync(join(DIST, "index.html"), "utf8");
+const PRELOADED_FONTS = [/^onest-latin-wght-normal-.+\.woff2$/, /^unbounded-latin-wght-normal-.+\.woff2$/];
+
+const fontPreloads = readdirSync(join(DIST, "assets"))
+  .filter((file) => PRELOADED_FONTS.some((pattern) => pattern.test(file)))
+  .map((file) => `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`);
+
+if (fontPreloads.length !== PRELOADED_FONTS.length) {
+  throw new Error(`Expected ${PRELOADED_FONTS.length} font files to preload, found ${fontPreloads.length}`);
+}
+
+const template = readFileSync(join(DIST, "index.html"), "utf8").replace(
+  "</title>",
+  `</title>\n    ${fontPreloads.join("\n    ")}`
+);
 
 if (!template.includes('<div id="root"></div>')) {
   throw new Error('Template is missing an empty <div id="root"></div>');
