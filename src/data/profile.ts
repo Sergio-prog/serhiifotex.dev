@@ -1,6 +1,5 @@
 export const EMAIL = "serhii.nesterov3@gmail.com";
 export const CV_PATH = "/cv.pdf";
-export const NOW = "polishing chainq and paper-trading funding rates on Hyperliquid";
 
 export interface Contact {
   id: "github" | "x" | "telegram" | "discord" | "linkedin" | "email" | "cv";
@@ -70,5 +69,42 @@ export const roles: Role[] = [
     company: "Finup",
     summary:
       "Early days of the API: first integrations, first version of crypto processing, the docs.",
+  },
+];
+
+export const hackathonProjects = [
+  "TerminalX",
+  "Orius Finance",
+  "govAI",
+  "QuestHook",
+  "SentiAI",
+  "AImpact.dev",
+];
+
+export const toolbox = [
+  {
+    area: "Hackathons",
+    tools: `Seven wins: five at ETHKyiv, one on TON, one at Solana Colosseum. ${hackathonProjects.join(", ")}.`,
+  },
+  {
+    area: "Backend",
+    tools:
+      "TypeScript (NestJS, Hono, tRPC), Python (FastAPI, Django), PostgreSQL, Redis, Kafka",
+  },
+  {
+    area: "Frontend",
+    tools: "React, Next.js, TanStack, Tailwind",
+  },
+  {
+    area: "On-chain",
+    tools: "Solidity, Foundry, Hardhat, Chainlink, EVM and Solana",
+  },
+  {
+    area: "AI",
+    tools: "Agents, tool design, context management",
+  },
+  {
+    area: "Ops",
+    tools: "Docker, GitHub Actions, AWS, Grafana, Sentry",
   },
 ];

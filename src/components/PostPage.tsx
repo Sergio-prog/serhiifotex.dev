@@ -7,7 +7,7 @@ export default function PostPage({ post }: { post: BlogPost }) {
     <main className="min-h-screen bg-[#222831] px-4 py-8 text-[#dfd0b8] sm:px-6 lg:px-8" id="main-content">
       <article className="mx-auto max-w-3xl">
         <a
-          href="/#log"
+          href="/#posts"
           className="mb-10 inline-flex items-center gap-2 rounded-full border border-[#dfd0b82b] bg-[#393E46]/45 px-4 py-2 text-sm font-semibold text-[#dfd0b8]/72 transition hover:border-[#dfd0b866] hover:text-[#dfd0b8]"
         >
           <ArrowLeftIcon className="h-4 w-4" />

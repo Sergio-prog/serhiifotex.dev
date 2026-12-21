@@ -1,12 +1,13 @@
+import { QuestionIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
-import { toast } from "@ui-sdk/react/toast";
-import About from "./components/About";
+import { toast } from "react-toastify";
+import BlogSection from "./components/BlogSection";
+import ContactSection from "./components/ContactSection";
+import ExperienceSection from "./components/ExperienceSection";
 import Hero from "./components/Hero";
-import MatrixRain from "./components/MatrixRain";
 import NotFound from "./components/NotFound";
 import PostPage from "./components/PostPage";
-import Picks from "./components/Picks";
-import ShipLog from "./components/ShipLog";
+import ProjectsSection from "./components/ProjectsSection";
 import { allPosts } from "./content/posts";
 import { isHomePath, postSlugFromPath } from "./routes";
 
@@ -46,7 +47,11 @@ export default function App({ path }: { path: string }) {
       if (konamiProgress === KONAMI_SEQUENCE.length) {
         konamiProgress = 0;
         setStorm(true);
-        toast("Wake up, Neo...", { id: "konami", duration: 2500 });
+        toast("Wake up, Neo...", {
+          toastId: "konami",
+          autoClose: 2500,
+          hideProgressBar: true,
+        });
         window.clearTimeout(stormTimeout);
         stormTimeout = window.setTimeout(() => setStorm(false), 8000);
       }
@@ -58,7 +63,7 @@ export default function App({ path }: { path: string }) {
           typedBuffer = "";
           toast.error(
             "user is not in the sudoers file. This incident will be reported.",
-            { id: "sudo", duration: 3000 }
+            { toastId: "sudo", autoClose: 3000, hideProgressBar: true }
           );
         }
       }
@@ -81,7 +86,12 @@ export default function App({ path }: { path: string }) {
       }
 
       event.preventDefault();
-      toast.info("File saved... wait, what?", { duration: 2000 });
+      toast.info("File saved... wait, what?", {
+        autoClose: 2000,
+        pauseOnHover: false,
+        hideProgressBar: true,
+        icon: () => <QuestionIcon />,
+      });
     };
 
     window.addEventListener("keydown", handleKeyPress);
@@ -93,7 +103,11 @@ export default function App({ path }: { path: string }) {
 
   const handleLazySignClick = () => {
     document.body.classList.add("comic-mode");
-    toast("happy now? :)", { id: "comic", duration: 2000 });
+    toast("happy now? :)", {
+      toastId: "comic",
+      autoClose: 2000,
+      hideProgressBar: true,
+    });
     window.clearTimeout(comicTimeout.current);
     comicTimeout.current = window.setTimeout(() => {
       document.body.classList.remove("comic-mode");
@@ -110,11 +124,11 @@ export default function App({ path }: { path: string }) {
 
   return (
     <main className="relative min-h-screen w-full overflow-x-hidden">
-      {storm && <MatrixRain storm />}
-      <Hero />
-      <Picks />
-      <ShipLog />
-      <About />
+      <Hero storm={storm} />
+      <ProjectsSection />
+      <BlogSection />
+      <ExperienceSection />
+      <ContactSection />
       <footer className="px-5 pb-10 text-center text-xs text-sand/35">
         <button
           type="button"

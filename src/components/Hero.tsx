@@ -1,50 +1,37 @@
 import { CSSProperties, ReactNode } from "react";
-import { NOW } from "../data/profile";
 import ContactLinks from "./ContactLinks";
-import ShaderToy from "./ShaderToy";
+import MatrixRain from "./MatrixRain";
 
 const rise = (step: number) => ({ "--rise": step }) as CSSProperties;
 
-export default function Hero() {
+export default function Hero({ storm }: { storm: boolean }) {
   return (
-    <section className="px-5 sm:px-8">
-      <header className="mx-auto flex w-full max-w-3xl items-center justify-between py-6 text-sm">
-        <a href="/" className="font-display text-sand transition-colors duration-150 hover:text-cream">
-          fotex
-        </a>
-        <nav className="flex items-center gap-5 text-sand/65 sm:gap-7">
-          <NavLink href="#picks">Picks</NavLink>
-          <NavLink href="#log">Log</NavLink>
-          <NavLink href="#about">About</NavLink>
+    <section className="relative">
+      <MatrixRain storm={storm} />
+
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-end px-5 py-6 text-sm sm:px-8">
+        <nav className="flex items-center gap-5 text-sand/60 sm:gap-7">
+          <NavLink href="#projects">Projects</NavLink>
+          <NavLink href="#posts">Posts</NavLink>
+          <NavLink href="#experience">Experience</NavLink>
         </nav>
       </header>
 
-      <div className="mx-auto w-full max-w-3xl pb-16 pt-10 sm:pt-16">
-        <h1 className="hero-rise font-display text-[clamp(2rem,6vw,3.25rem)] leading-[1.05] tracking-[-0.02em] text-cream">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-20 pt-10 sm:px-8 sm:pt-20 lg:pb-32">
+        <h1
+          className="hero-rise font-display text-[clamp(2.5rem,9.4vw,7.25rem)] font-normal leading-[0.98] tracking-[-0.02em] text-cream"
+          style={rise(0)}
+        >
           Serhii Nesterov
         </h1>
         <p
-          className="hero-rise mt-5 max-w-[56ch] text-lg leading-8 text-sand/80"
+          className="hero-rise mt-8 max-w-[52ch] text-xl leading-8 text-sand/80"
           style={rise(1)}
         >
-          Fullstack and web3 engineer in Warsaw. I build a small thing most
-          weeks: crypto tools, stuff for AI agents, toys for my own terminal.
+          Fullstack and Web3 engineer. I just like building things.
         </p>
-        <p
-          className="hero-rise mt-4 flex items-center gap-2.5 text-sm text-sand/65"
-          style={rise(2)}
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="now-ping absolute inline-flex h-full w-full rounded-full bg-cream/60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-cream" />
-          </span>
-          Now: {NOW}
-        </p>
-        <div className="hero-rise mt-7" style={rise(3)}>
+        <div className="hero-rise mt-8" style={rise(2)}>
           <ContactLinks withIcons />
-        </div>
-        <div className="hero-rise mt-12" style={rise(4)}>
-          <ShaderToy />
         </div>
       </div>
     </section>

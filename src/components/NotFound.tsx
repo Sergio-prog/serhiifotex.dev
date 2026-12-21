@@ -28,7 +28,7 @@ export default function NotFound() {
           home
         </a>
         <a
-          href="/#log"
+          href="/#posts"
           className="inline-flex items-center gap-2 rounded-full border border-[#dfd0b82b] bg-[#393E46]/45 px-4 py-2 text-sm font-semibold text-[#dfd0b8]/72 transition hover:border-[#dfd0b866] hover:text-[#dfd0b8]"
         >
           <NotePencilIcon className="h-4 w-4" />

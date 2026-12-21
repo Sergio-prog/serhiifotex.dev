@@ -1,10 +1,5 @@
 import { XIcon } from "@phosphor-icons/react";
-import {
-  Dialog,
-  DialogBackdrop,
-  DialogClose,
-  DialogContent,
-} from "@ui-sdk/react/dialog";
+import { useEffect } from "react";
 
 export default function ImageLightbox({
   src,
@@ -15,25 +10,44 @@ export default function ImageLightbox({
   alt: string;
   onClose: () => void;
 }) {
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose]);
+
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogBackdrop className="fixed inset-0 bg-[#12161c]/85 backdrop-blur-sm" />
-      <DialogContent
-        aria-label={alt}
-        className="fixed inset-0 m-auto h-fit w-fit max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] overflow-visible border-0 bg-transparent p-0 sm:max-h-[calc(100dvh-5rem)] sm:max-w-[calc(100vw-5rem)]"
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={alt}
+      onClick={onClose}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#12161c]/85 p-4 backdrop-blur-sm sm:p-10"
+    >
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close preview"
+        className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-[#dfd0b833] bg-[#393E46]/60 text-[#dfd0b8] transition hover:border-[#dfd0b866]"
       >
-        <img
-          src={src}
-          alt={alt}
-          className="max-h-[inherit] max-w-full rounded-2xl border border-[#dfd0b833] object-contain shadow-2xl"
-        />
-        <DialogClose
-          aria-label="Close preview"
-          className="fixed right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-[#dfd0b833] bg-[#393E46]/60 text-[#dfd0b8] transition hover:border-[#dfd0b866]"
-        >
-          <XIcon className="h-5 w-5" weight="bold" />
-        </DialogClose>
-      </DialogContent>
-    </Dialog>
+        <XIcon className="h-5 w-5" weight="bold" />
+      </button>
+      <img
+        src={src}
+        alt={alt}
+        onClick={(event) => event.stopPropagation()}
+        className="max-h-full max-w-full rounded-2xl border border-[#dfd0b833] object-contain shadow-2xl"
+      />
+    </div>
   );
 }

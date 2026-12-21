@@ -8,13 +8,11 @@ export interface Project {
   pypi?: string;
   image?: string;
   status?: "frozen" | "archived";
-  pinned?: boolean;
 }
 
 export const projects: Project[] = [
   {
     name: "chainq",
-    pinned: true,
     description:
       "One CLI for the crypto world — built for AI agents, pleasant for humans. Prices, balances, gas, DeFi protocols and Hyperliquid perps from a single tool, zero API keys.",
     stack: ["Python", "CLI", "EVM + Solana"],
@@ -30,8 +28,8 @@ export const projects: Project[] = [
       "Type anything and watch it become a moving visual field. A small judgment model reads the mood, color, shape, energy and texture, then drives the shader in real time.",
     stack: ["TypeScript", "Next.js", "WebGL", "Jev"],
     createdAt: "2026-09-20",
+    site: "https://synesthesia.serhiifotex.dev/",
     image: "/image/projects/synesthesia.png",
-    status: "archived",
   },
   {
     name: "Price Bird",
@@ -44,7 +42,6 @@ export const projects: Project[] = [
   },
   {
     name: "Ghosttype",
-    pinned: true,
     description:
       "Font and theme picker for Ghostty. It renders inline specimens through the Kitty graphics protocol, previews every built-in theme, and applies either with one key and a live reload.",
     stack: ["TypeScript", "Bun", "Terminal UI", "macOS"],
@@ -73,7 +70,6 @@ export const projects: Project[] = [
   },
   {
     name: "Nowsee",
-    pinned: true,
     description:
       "Live visualizer for whatever your Mac is playing. It taps the output mix, so Spotify, a call or a game all work the same. Lives in the menu bar — six modes, ten palettes, no dock icon, no account.",
     stack: ["Swift 6", "SwiftUI", "Metal", "macOS"],
@@ -109,7 +105,7 @@ export const projects: Project[] = [
     stack: ["TypeScript", "React", "Node.js"],
     createdAt: "2026-05-27",
     repo: "https://github.com/Sergio-prog/finance-tracker",
+    site: "https://finance.serhiifotex.dev",
     image: "/image/projects/finance-tracker.png",
-    status: "archived",
   },
 ];
