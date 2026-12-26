@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { classNames } from "../utils/classnames";
+import { isSnowSeason } from "../utils/season";
 
 const GLYPHS =
   "アイウエオカキクケコサシスセソタチツテト0123456789<>/{}[]$#*+=";
@@ -10,7 +11,7 @@ export default function MatrixRain({ storm = false }: { storm?: boolean }) {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || isSnowSeason(new Date())) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const context = canvas.getContext("2d");

@@ -10,6 +10,7 @@ import PostPage from "./components/PostPage";
 import ProjectsSection from "./components/ProjectsSection";
 import { allPosts } from "./content/posts";
 import { isHomePath, postSlugFromPath } from "./routes";
+import { isSnowSeason } from "./utils/season";
 
 const KONAMI_SEQUENCE = [
   "arrowup",
@@ -44,7 +45,7 @@ export default function App({ path }: { path: string }) {
         konamiProgress = key === KONAMI_SEQUENCE[0] ? 1 : 0;
       }
 
-      if (konamiProgress === KONAMI_SEQUENCE.length) {
+      if (konamiProgress === KONAMI_SEQUENCE.length && !isSnowSeason(new Date())) {
         konamiProgress = 0;
         setStorm(true);
         toast("Wake up, Neo...", {
